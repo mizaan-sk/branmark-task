@@ -56,6 +56,7 @@ export default function Footer() {
               <li><Link href="/#creative" className="inline-block hover:text-[#FF5914] hover:translate-x-1 transition-all duration-200">Creative Showcase</Link></li>
               <li><Link href="/#partners" className="inline-block hover:text-[#FF5914] hover:translate-x-1 transition-all duration-200">Platforms We Run Ads On</Link></li>
               <li><Link href="/#services" className="inline-block hover:text-[#FF5914] hover:translate-x-1 transition-all duration-200">Growth Goals</Link></li>
+              <li><Link href="/about" className="inline-block hover:text-[#FF5914] hover:translate-x-1 transition-all duration-200">About</Link></li>
               <li><Link href="/#faq" className="inline-block hover:text-[#FF5914] hover:translate-x-1 transition-all duration-200">FAQ</Link></li>
               <li><Link href="/#contact" className="inline-block hover:text-[#FF5914] hover:translate-x-1 transition-all duration-200">Book Strategy Call</Link></li>
             </ul>

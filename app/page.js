@@ -5,6 +5,7 @@ import ClientResults from "./components/ClientResults";
 import ReelShowcase from "./components/ReelShowcase";
 import PlatformExpertise from "./components/PlatformExpertise";
 import Services from "./components/Services";
+import HomeAbout from "./components/HomeAbout";
 import FaqSection from "./components/FaqSection";
 import InquiryForm from "./components/InquiryForm";
 import Footer from "./components/Footer";
@@ -26,6 +27,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <TrustedBrands />
+      <HomeAbout />
       <ClientResults />
       <ReelShowcase />
       <PlatformExpertise />
