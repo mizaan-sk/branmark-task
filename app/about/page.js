@@ -174,27 +174,32 @@ export default function AboutPage() {
           <Reveal>
             <SectionHeading
               eyebrow="How we work"
-              title="A simple loop that keeps results climbing."
+              title={
+                <>
+                  A simple loop that keeps{" "}
+                  <span className="text-[#FF5914]">results climbing.</span>
+                </>
+              }
             />
           </Reveal>
           <div className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 md:gap-[2.5vw] lg:gap-[1.6vw]">
             <div className="about-process-connector" aria-hidden="true" />
             {processSteps.map((step, index) => (
               <Reveal key={step.number} delay={index * 0.08} className="relative">
-                <article className="relative h-full">
+                <article className="relative h-full rounded-2xl border border-[#E8EAF0] bg-white p-5 shadow-[0_8px_30px_rgba(11,27,61,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5914]/40 hover:shadow-[0_16px_40px_rgba(11,27,61,0.1)] md:min-h-[20vw] md:rounded-[1.2vw] md:p-[1.8vw]">
                   <span className="process-number">{step.number}</span>
                   <h3 className="mb-1 mt-4 text-xl font-semibold text-[#0B1B3D] md:mb-[0.4vw] md:mt-[1.1vw] md:text-[1.4vw]">{step.name}</h3>
-                  <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#FF5914] md:text-[0.85vw]">
+                  <p className="inline-flex rounded-full bg-[#FF5914]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#FF5914] md:px-[0.7vw] md:py-[0.35vw] md:text-[0.78vw]">
                     {step.timing}
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-600 md:mt-[0.5vw] md:text-[1vw] md:leading-[1.6]">{step.description}</p>
+                  <p className="mt-3 text-sm leading-6 text-slate-600 md:mt-[0.9vw] md:text-[1vw] md:leading-[1.65]">{step.description}</p>
                 </article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
-
+{/*
       <section className="px-4 py-16 sm:px-6 md:px-[4vw] md:py-[6vw]">
         <div className="mx-auto max-w-7xl md:max-w-[88vw]">
           <Reveal>
@@ -233,7 +238,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <section className="bg-[#F8FAFC] px-4 py-16 sm:px-6 md:px-[4vw] md:py-[6vw]">
         <div className="mx-auto max-w-7xl md:max-w-[88vw]">
@@ -259,38 +264,53 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-4 py-16 sm:px-6 md:px-[4vw] md:py-[6vw]">
+      <section className="bg-white px-4 py-16 sm:px-6 md:px-[4vw] md:py-[6vw]">
         <div className="mx-auto max-w-7xl md:max-w-[88vw]">
           <div className="mb-10 max-w-3xl md:mb-[3vw]">
             <SectionHeading
-              eyebrow="Meet the founders"
-              title="Hands-on, from the first conversation."
+              eyebrow="Our leadership"
+              title={
+                <>
+                  The founders behind your{" "}
+                  <span className="text-[#FF5914]">growth.</span>
+                </>
+              }
               description="Two performance marketers from Navi Mumbai who spent years inside ad accounts for finance, education, real estate and e-commerce brands."
             />
           </div>
-          <div className="mx-auto grid max-w-4xl gap-5 md:max-w-[70vw] md:grid-cols-2 md:gap-[1.5vw]">
+          <div className="mx-auto grid max-w-4xl gap-5 md:max-w-[76vw] md:grid-cols-2 md:gap-[1.5vw]">
             <Reveal>
-              <article className="flex h-full items-center gap-5 rounded-2xl border border-[#E8EAF0] bg-white p-6 shadow-[0_8px_30px_rgba(11,27,61,0.04)] sm:p-8 md:gap-[1.5vw] md:rounded-[1.2vw] md:p-[2vw]">
-                <div className="founder-initials" aria-hidden="true">SK</div>
-                <div>
-                  <h3 className="text-lg font-semibold text-[#0B1B3D] md:text-[1.35vw]">Siddhant Kedare</h3>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FF5914] md:mb-[0.5vw] md:text-[0.8vw]">Co-Founder</p>
-                  <p className="text-sm leading-6 text-slate-600 md:text-[1vw] md:leading-[1.7]">
-                    A paid media specialist who turns data into clear decisions on where every rupee goes.
-                  </p>
+              <article className="h-full rounded-2xl border border-[#E8EAF0] border-t-4 border-t-[#FF5914] bg-[#F8FAFC] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(11,27,61,0.1)] md:rounded-[1.2vw] md:border-t-[0.28vw] md:p-[2vw]">
+                <div className="mb-6 flex items-center justify-between md:mb-[2vw]">
+                  <span className="text-4xl font-semibold tracking-tight text-[#480ED8]/20 md:text-[4vw]">01</span>
+                  <span className="rounded-full bg-[#FF5914]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#FF5914] md:px-[0.9vw] md:py-[0.45vw] md:text-[0.75vw]">
+                    Co-Founder
+                  </span>
                 </div>
+                <h3 className="mb-3 text-2xl font-semibold text-[#0B1B3D] md:mb-[0.8vw] md:text-[2vw]">
+                  Siddhant Kedare
+                </h3>
+                <div className="mb-4 h-0.5 w-10 rounded-full bg-[#480ED8] md:mb-[1vw] md:h-[0.15vw] md:w-[2.6vw]" />
+                <p className="text-sm leading-6 text-slate-600 md:text-[1vw] md:leading-[1.7]">
+                  A paid media specialist who turns data into clear decisions on where every rupee goes.
+                </p>
               </article>
             </Reveal>
             <Reveal delay={0.1}>
-              <article className="flex h-full items-center gap-5 rounded-2xl border border-[#E8EAF0] bg-white p-6 shadow-[0_8px_30px_rgba(11,27,61,0.04)] sm:p-8 md:gap-[1.5vw] md:rounded-[1.2vw] md:p-[2vw]">
-                <div className="founder-initials" aria-hidden="true">VK</div>
-                <div>
-                  <h3 className="text-lg font-semibold text-[#0B1B3D] md:text-[1.35vw]">Vinayak Kale</h3>
-                  <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#FF5914] md:mb-[0.5vw] md:text-[0.8vw]">Co-Founder</p>
-                  <p className="text-sm leading-6 text-slate-600 md:text-[1vw] md:leading-[1.7]">
-                    A performance marketer who builds the plan, leads the team and keeps clients informed end to end.
-                  </p>
+              <article className="h-full rounded-2xl border border-[#E8EAF0] border-t-4 border-t-[#480ED8] bg-[#F8FAFC] p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(11,27,61,0.1)] md:rounded-[1.2vw] md:border-t-[0.28vw] md:p-[2vw]">
+                <div className="mb-6 flex items-center justify-between md:mb-[2vw]">
+                  <span className="text-4xl font-semibold tracking-tight text-[#FF5914]/20 md:text-[4vw]">02</span>
+                  <span className="rounded-full bg-[#480ED8]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#480ED8] md:px-[0.9vw] md:py-[0.45vw] md:text-[0.75vw]">
+                    Co-Founder
+                  </span>
                 </div>
+                <h3 className="mb-3 text-2xl font-semibold text-[#0B1B3D] md:mb-[0.8vw] md:text-[2vw]">
+                  Vinayak Kale
+                </h3>
+                <div className="mb-4 h-0.5 w-10 rounded-full bg-[#FF5914] md:mb-[1vw] md:h-[0.15vw] md:w-[2.6vw]" />
+                <p className="text-sm leading-6 text-slate-600 md:text-[1vw] md:leading-[1.7]">
+                  A performance marketer who builds the plan, leads the team and keeps clients informed end to end.
+                </p>
               </article>
             </Reveal>
           </div>
