@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -29,22 +30,22 @@ const promises = [
 ];
 
 const clients = [
-  "Classic Paramount",
-  "Radcliffe",
-  "Kotak Home Loan",
-  "Beshak",
-  "StoxBox",
-  "Makons",
-  "Doriaana",
-  "Birch",
-  "The Manali Bungee",
-  "AirVear",
-  "KOA",
-  "Bungalow 21",
-  "NSD",
-  "Pack O Mat",
-  "Bumpers",
-  "Cocoland Toys",
+  ["Classic Paramount", "/assets/clients/classic-paramount-logo.webp"],
+  ["Radcliffe", "/assets/clients/radcliffe-education-logo.webp"],
+  ["Kotak Home Loan", "/assets/clients/kotak-home-loan-logo.webp"],
+  ["Beshak", "/assets/clients/beshak-logo.webp"],
+  ["StoxBox", "/assets/clients/stoxbox-logo.webp"],
+  ["Makons", "/assets/clients/makons-logo.webp"],
+  ["Doriaana", "/assets/clients/doriaana-logo.webp"],
+  ["Birch", "/assets/clients/birch-logo.webp"],
+  ["The Manali Bungee", "/assets/clients/manali-bungee-logo.webp"],
+  ["AirVear", "/assets/clients/airvear-logo.webp"],
+  ["KOA", "/assets/clients/koa-logo.webp"],
+  ["Bungalow 21", "/assets/clients/bungalow-21-logo.webp"],
+  ["NSD", "/assets/clients/nsd-logo.webp"],
+  ["Pack O Mat", "/assets/clients/pack-o-mat-logo.webp"],
+  ["Bumpers", "/assets/clients/bumpers-logo.webp"],
+  ["Cocoland Toys", "/assets/clients/cocoland-toys-logo.webp"],
 ];
 
 const processSteps = [
@@ -304,14 +305,20 @@ export default function AboutPage() {
               title="Good work grows through good partnerships."
             />
           </Reveal>
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 md:gap-[0.7vw]">
-            {clients.map((name) => (
-              <span
-                key={name}
-                className="rounded-lg border border-[#E8EAF0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B1B3D] sm:text-sm md:rounded-[0.7vw] md:px-[1.1vw] md:py-[0.65vw] md:text-[0.95vw]"
-              >
-                {name}
-              </span>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-[1vw]">
+            {clients.map(([name, src]) => (
+              <div key={name} className="flex h-20 w-[calc(50%-0.5rem)] items-center justify-center rounded-xl border border-[#E8EAF0] bg-white p-4 sm:w-40 md:h-[5.5vw] md:w-[11vw] md:rounded-[0.8vw] md:p-[1vw]">
+                <Image
+                  src={src}
+                  alt={`${name} logo`}
+                  width={180}
+                  height={72}
+                  unoptimized
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto max-h-12 w-auto max-w-full object-contain"
+                />
+              </div>
             ))}
           </div>
         </div>
