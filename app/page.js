@@ -10,6 +10,7 @@ import FaqSection from "./components/FaqSection";
 import InquiryForm from "./components/InquiryForm";
 import Footer from "./components/Footer";
 import JsonLd from "./components/JsonLd";
+import VideoTestimonials from "./components/VideoTestimonials";
 import { faqJsonLd } from "./data/faqs";
 import { pageMetadata } from "./lib/site";
 
@@ -32,6 +33,7 @@ export default function Home() {
       <ReelShowcase />
       <PlatformExpertise />
       <Services />
+      <VideoTestimonials />
       <FaqSection />
       <InquiryForm />
       <Footer />

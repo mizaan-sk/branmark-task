@@ -1,82 +1,85 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+
+import "swiper/css";
 
 export default function VideoTestimonials() {
+  const swiperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [activeVideoModal, setActiveVideoModal] = useState(null);
 
   const testimonials = [
     {
-      id: "7bw9eyPtCec",
-      name: "Ashutosh Kedawat",
-      role: "Founder, Riversoft",
-      thumbnail: "https://img.youtube.com/vi/7bw9eyPtCec/maxresdefault.jpg",
+      name: "Vidhi Mehta",
+      role: "KOA",
+      quote:
+        "Working with Rivreach on the monthly social media grids and Meta Ads for Airvear and KOA has been a great experience. Their designs are creative, visually appealing and consistently well-executed, with a good understanding of each brand's requirements. The Meta Ads campaigns also delivered encouraging results, with good reach, engagement and conversions. What really stands out is their quick turnaround time, prompt service and availability whenever needed. They're reliable, responsive and easy to work with. Would definitely recommend them for their creative skills, professional approach and commitment to delivering results.",
     },
     {
-      id: "bm2FpkQk_D8",
-      name: "Vishal Sharma",
-      role: "Assistant Manager, TTK Prestige",
-      thumbnail: "https://img.youtube.com/vi/bm2FpkQk_D8/maxresdefault.jpg",
+      name: "Sumit",
+      role: "Radcliffe",
+      quote:
+        "I had the opportunity to work with Rivreach during our agency onboarding and account management process. They handled the account and consistently demonstrated strong expertise in performance marketing. They have a good understanding of campaign strategy, execution, and optimisation, along with a professional and result-oriented approach. It was a great experience working with them. I truly appreciate their skills, dedication, and commitment. I would definitely recommend them to anyone looking for a knowledgeable and capable performance marketing agency.",
     },
     {
-      id: "9kjAf5lSIf8",
-      name: "Nitin Dixit",
-      role: "Head of Sales & Marketing, Kosala",
-      thumbnail: "https://img.youtube.com/vi/9kjAf5lSIf8/maxresdefault.jpg",
+      name: "Shweta",
+      role: "Makoons",
+      quote:
+        "Working with Rivreach for our preschool franchise campaigns has been a very smooth experience. Earlier we used to get a lot of irrelevant inquiries, which wasted our sales team's time, so getting genuinely qualified franchise leads with the right investment capacity was our main priority. The team understood this from day one and structured the campaigns accordingly. Over the last few months, our lead quality and connect rates have improved noticeably. They are proactive with optimizations, transparent in reporting, and quick to jump on a call whenever we need changes. Definitely a solid team to work with for franchise growth.",
     },
     {
-      id: "8xsqh-9MX4E",
-      name: "Bharath Iyer",
-      role: "Senior Marketing Manager, GSG",
-      thumbnail: "https://img.youtube.com/vi/8xsqh-9MX4E/maxresdefault.jpg",
+      name: "Siddhi",
+      role: "Gogglescraft",
+      quote:
+        "We brought Rivreach on board to handle our performance marketing and scale our online eyewear orders. What I appreciate most about them is that they don't just look at surface-level ad metrics, they actually pay attention to our margins, product-level performance, and overall ROAS. They tested different angles and creatives consistently until we found what actually converts for our frames and sunglasses. Communication is straightforward, no unnecessary jargon, and they take ownership when numbers fluctuate. Happy with the consistency we've built together so far.",
     },
     {
-      id: "OJQljGL-h3w",
-      name: "Komal & Ashish",
-      role: "Co-founder, Dazzl",
-      thumbnail: "https://img.youtube.com/vi/OJQljGL-h3w/maxresdefault.jpg",
+      name: "Hitesh",
+      role: "Beshak",
+      quote:
+        "Insurance is a tough category for paid ads because trust and intent matter a lot more than just cheap leads. Rivreach did a good job understanding our advisory model and focusing on people who are genuinely looking for guidance on term and health insurance rather than just chasing volume. Their structured approach to testing audiences, ad messaging, and landing page tweaks helped us bring in better-quality consultation bookings. They're responsive, data-driven, and easy to coordinate with on a day-to-day basis. Would gladly recommend them to any brand looking for a reliable performance marketing partner.",
     },
   ];
 
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
   return (
-    <section id="testimonials" className="py-20 md:py-[5vw] bg-[#F8FAFC] border-b border-[#E7E1FF]">
-      <div className="w-full max-w-full md:max-w-[80vw] mx-auto px-4 md:px-[2vw]">
-        
-        {/* Header */}
-        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-[3vw] items-end mb-12 md:mb-[2.5vw]">
-          <div>
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-[2.2vw] md:leading-[2.6vw] font-extrabold text-[#480ED8]">
-              Proven Results and Lasting Partnerships
-            </h2>
-          </div>
-          <div>
-            <p className="text-[#1E293B] text-sm md:text-[0.9vw] md:leading-[1.4vw]">
-              Discover the impact we&apos;ve made through our clients&apos; perspectives. Each testimonial reflects our commitment to excellence, trust, and measurable outcomes. See how our collaborative approach has driven success across diverse industries.
-            </p>
-          </div>
-        </div>
+    <section id="testimonials" className="relative overflow-hidden border-b border-[#E7E1FF] bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1EAFE] py-20 md:py-[6vw]">
+      <div className="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-[#480ED8]/[0.07] blur-[90px]" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#FF5914]/[0.08] blur-[90px]" />
+
+      <div className="relative mx-auto w-full max-w-full px-4 md:max-w-[82vw] md:px-[2vw]">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-10 max-w-3xl text-center md:mb-[2.5vw]"
+        >
+          <p className="mb-4 inline-flex rounded-full border border-[#480ED8]/10 bg-[#480ED8]/[0.07] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#480ED8] md:mb-[1vw] md:px-[1vw] md:py-[0.45vw] md:text-[0.78vw]">
+            Client Testimonials
+          </p>
+          <h2 className="text-3xl font-semibold leading-tight tracking-tight text-[#0B1B3D] sm:text-4xl md:text-[3.2vw] md:leading-[1.1]">
+            Proven Results. <span className="text-[#FF5914]">Lasting Partnerships.</span>
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base md:mt-[1.2vw] md:text-[1.05vw] md:leading-[1.6vw]">
+            Hear from the brands partnering with Rivreach to improve lead quality,
+            creative performance and sustainable growth.
+          </p>
+        </motion.div>
 
         {/* Carousel Container */}
         <div className="relative">
-          <div className="flex items-center justify-between gap-4 md:gap-[1vw] mb-6 md:mb-[1.5vw]">
-            <div className="flex gap-2 md:gap-[0.5vw]">
+          <div className="mb-6 flex items-center justify-between gap-4 md:mb-[1.5vw] md:gap-[1vw]">
+            <div className="flex items-center gap-2 md:gap-[0.5vw]">
               {testimonials.map((_, i) => (
                 <button
                   key={i}
-                  onClick={() => setActiveIndex(i)}
-                  className={`w-3 h-3 md:h-[0.7vw] rounded-full transition-all ${
-                    i === activeIndex ? "bg-[#480ED8] w-6 md:w-[1.5vw]" : "bg-[#E7E1FF] md:w-[0.7vw]"
+                  onClick={() => swiperRef.current?.slideToLoop(i)}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    i === activeIndex ? "w-8 bg-[#480ED8]" : "w-2.5 bg-[#CFC1F5] hover:bg-[#480ED8]/60"
                   }`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
@@ -85,99 +88,84 @@ export default function VideoTestimonials() {
 
             <div className="flex items-center gap-2 md:gap-[0.6vw]">
               <button
-                onClick={handlePrev}
-                className="p-3 md:p-[0.7vw] rounded-full bg-white border border-[#E7E1FF] text-[#1E293B] hover:bg-[#480ED8] hover:text-white transition-all shadow-sm"
+                onClick={() => swiperRef.current?.slidePrev()}
+                className="rounded-full border border-[#D9CDF6] bg-white p-3 text-[#480ED8] shadow-md transition-all hover:-translate-x-0.5 hover:border-[#480ED8] hover:bg-[#480ED8] hover:text-white md:p-[0.7vw]"
                 aria-label="Previous Testimonial"
               >
-                <ChevronLeft className="w-5 h-5 md:w-[1.2vw] md:h-[1.2vw]" />
+                <ChevronLeft className="h-5 w-5 md:h-[1.2vw] md:w-[1.2vw]" />
               </button>
               <button
-                onClick={handleNext}
-                className="p-3 md:p-[0.7vw] rounded-full bg-white border border-[#E7E1FF] text-[#1E293B] hover:bg-[#480ED8] hover:text-white transition-all shadow-sm"
+                onClick={() => swiperRef.current?.slideNext()}
+                className="rounded-full border border-[#D9CDF6] bg-white p-3 text-[#480ED8] shadow-md transition-all hover:translate-x-0.5 hover:border-[#480ED8] hover:bg-[#480ED8] hover:text-white md:p-[0.7vw]"
                 aria-label="Next Testimonial"
               >
-                <ChevronRight className="w-5 h-5 md:w-[1.2vw] md:h-[1.2vw]" />
+                <ChevronRight className="h-5 w-5 md:h-[1.2vw] md:w-[1.2vw]" />
               </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-[1.8vw]">
-            {[0, 1, 2].map((offset) => {
-              const index = (activeIndex + offset) % testimonials.length;
-              const item = testimonials[index];
-
-              return (
-                <motion.div
-                  key={`${item.id}-${offset}`}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="rounded-2xl md:rounded-[1.2vw] bg-white border border-[#E7E1FF] overflow-hidden shadow-md group flex flex-col"
-                >
-                  <div
-                    className="relative aspect-video bg-[#1E293B] overflow-hidden cursor-pointer"
-                    onClick={() => setActiveVideoModal(item.id)}
+          <div className="mx-auto max-w-6xl">
+            <Swiper
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+              }}
+              onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+              modules={[Autoplay]}
+              loop
+              speed={600}
+              autoplay={{
+                delay: 5000,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              grabCursor
+              slidesPerView={1}
+              slidesPerGroup={1}
+              spaceBetween={20}
+              breakpoints={{
+                640: { slidesPerView: 2, spaceBetween: 20 },
+                1024: { slidesPerView: 3, spaceBetween: 24 },
+              }}
+            >
+              {testimonials.map((item) => (
+                <SwiperSlide key={item.name} className="!h-auto">
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4 }}
+                    className="relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-3xl border border-[#E7E1FF] bg-white shadow-[0_12px_40px_rgba(72,14,216,0.08)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#CDBDF5] hover:shadow-[0_18px_50px_rgba(72,14,216,0.14)] md:min-h-[480px] md:rounded-[1.2vw]"
                   >
-                    <img
-                      src={item.thumbnail}
-                      alt={item.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="absolute inset-0 bg-[#1E293B]/40 group-hover:bg-[#1E293B]/20 transition-colors flex items-center justify-center">
-                      <div className="w-12 h-12 md:w-[2.8vw] md:h-[2.8vw] rounded-full bg-[#FF5914] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                        <Play className="w-5 h-5 md:w-[1.2vw] md:h-[1.2vw] fill-white ml-0.5" />
+                    <div className="h-1.5 w-full shrink-0 bg-gradient-to-r from-[#480ED8] via-[#7C4DDB] to-[#FF5914]" />
+                    <div className="flex flex-1 flex-col p-6 md:p-[1.5vw]">
+                      <div className="mb-5 flex items-center justify-between md:mb-[1.2vw]">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#480ED8]/10 bg-[#480ED8]/[0.07] text-sm font-bold text-[#480ED8] md:h-[3vw] md:w-[3vw] md:text-[0.95vw]">
+                          {item.name.charAt(0)}
+                        </div>
+                        <Quote className="h-8 w-8 shrink-0 fill-[#FF5914]/10 text-[#FF5914] md:h-[2.1vw] md:w-[2.1vw]" />
                       </div>
+                      <p className="flex-1 text-sm leading-7 text-[#475569] md:text-[0.82vw] md:leading-[1.3vw]">
+                        &ldquo;{item.quote}&rdquo;
+                      </p>
                     </div>
-                  </div>
 
-                  <div className="p-5 md:p-[1.2vw] bg-white flex flex-col justify-center flex-1">
-                    <h3 className="font-heading font-bold text-[#480ED8] text-base md:text-[1.1vw] md:leading-[1.3vw]">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs md:text-[0.8vw] text-slate-500 font-medium mt-0.5 md:mt-[0.2vw]">
-                      {item.role}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
+                    <div className="mx-6 mb-6 border-t border-[#EEE9F8] pt-5 md:mx-[1.5vw] md:mb-[1.5vw] md:pt-[1vw]">
+                      <h3 className="text-base font-bold text-[#480ED8] md:text-[1.05vw] md:leading-[1.3vw]">
+                        {item.name}
+                      </h3>
+                      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#FF5914] md:mt-[0.25vw] md:text-[0.72vw]">
+                        {item.role}
+                      </p>
+                    </div>
+                  </motion.div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
           </div>
         </div>
 
       </div>
 
-      {/* Video Modal Lightbox */}
-      <AnimatePresence>
-        {activeVideoModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#1E293B]/80 backdrop-blur-md flex items-center justify-center p-4 md:p-[2vw]"
-            onClick={() => setActiveVideoModal(null)}
-          >
-            <div
-              className="relative w-full max-w-4xl md:max-w-[60vw] aspect-video rounded-2xl md:rounded-[1.5vw] bg-black overflow-hidden shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                onClick={() => setActiveVideoModal(null)}
-                className="absolute top-4 right-4 md:top-[1vw] md:right-[1vw] z-10 p-2 md:p-[0.5vw] rounded-full bg-[#1E293B]/80 text-white hover:bg-[#480ED8]"
-                aria-label="Close"
-              >
-                <X className="w-6 h-6 md:w-[1.5vw] md:h-[1.5vw]" />
-              </button>
-              <iframe
-                src={`https://www.youtube.com/embed/${activeVideoModal}?autoplay=1`}
-                className="w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                title="Client Video Testimonial"
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
