@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   Eye,
@@ -17,6 +16,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import GrowthLoop from "../components/GrowthLoop";
 import AboutStats from "../components/AboutStats";
+import AboutTrustedBrands from "../components/AboutTrustedBrands";
 import Reveal from "../components/Reveal";
 import { pageMetadata, WHATSAPP_URL } from "../lib/site";
 
@@ -353,32 +353,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-[#F8FAFC] px-4 py-16 sm:px-6 md:px-[4vw] md:py-[5vw]">
-        <div className="mx-auto max-w-7xl md:max-w-[88vw]">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Trusted by brands ready to scale"
-              title="Good work grows through good partnerships."
-            />
-          </Reveal>
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 md:gap-[1vw]">
-            {clients.map(([name, src]) => (
-              <div key={name} className="flex h-20 w-[calc(50%-0.5rem)] items-center justify-center rounded-xl border border-[#E8EAF0] bg-white p-4 sm:w-40 md:h-[5.5vw] md:w-[11vw] md:rounded-[0.8vw] md:p-[1vw]">
-                <Image
-                  src={src}
-                  alt={`${name} logo`}
-                  width={180}
-                  height={72}
-                  unoptimized
-                  loading="lazy"
-                  decoding="async"
-                  className="h-auto max-h-12 w-auto max-w-full object-contain"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AboutTrustedBrands clients={clients} />
 
       <section className="bg-white px-4 py-12 sm:px-6 md:px-[4vw] md:py-[4vw]">
         <div className="about-closing-cta mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-8 rounded-2xl px-6 py-10 md:max-w-[88vw] md:gap-[2vw] md:rounded-[1.4vw] md:px-[2.6vw] md:py-[2.8vw]">

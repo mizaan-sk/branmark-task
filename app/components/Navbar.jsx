@@ -47,7 +47,7 @@ export default function Navbar({ variant = "default" }) {
               </Link>
             </div>
           )}
-          <Link
+          {/* <Link
             href={isLight ? "/about" : "/#about"}
             className={`text-xs font-semibold transition-colors sm:text-sm md:text-[0.95vw] ${
               isLight
@@ -56,7 +56,7 @@ export default function Navbar({ variant = "default" }) {
             }`}
           >
             About
-          </Link>
+          </Link> */}
           <Link
             href="/#contact"
             className={`whitespace-nowrap rounded-full px-3 py-2.5 text-[10px] font-bold text-white transition-all hover:bg-[#e04705] hover:scale-105 active:scale-95 sm:px-7 sm:py-3 sm:text-sm md:px-[1.8vw] md:py-[0.7vw] md:text-[0.95vw] ${
