@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 
@@ -16,30 +17,35 @@ export default function VideoTestimonials() {
     {
       name: "Vidhi Mehta",
       role: "KOA",
+      logo: "/assets/clients/koa-logo.webp",
       quote:
         "Working with Rivreach on the monthly social media grids and Meta Ads for Airvear and KOA has been a great experience. Their designs are creative, visually appealing and consistently well-executed, with a good understanding of each brand's requirements. The Meta Ads campaigns also delivered encouraging results, with good reach, engagement and conversions. What really stands out is their quick turnaround time, prompt service and availability whenever needed. They're reliable, responsive and easy to work with. Would definitely recommend them for their creative skills, professional approach and commitment to delivering results.",
     },
     {
       name: "Sumit",
       role: "Radcliffe",
+      logo: "/assets/clients/radcliffe-education-logo.webp",
       quote:
         "I had the opportunity to work with Rivreach during our agency onboarding and account management process. They handled the account and consistently demonstrated strong expertise in performance marketing. They have a good understanding of campaign strategy, execution, and optimisation, along with a professional and result-oriented approach. It was a great experience working with them. I truly appreciate their skills, dedication, and commitment. I would definitely recommend them to anyone looking for a knowledgeable and capable performance marketing agency.",
     },
     {
       name: "Shweta",
       role: "Makoons",
+      logo: "/assets/clients/makons-logo.webp",
       quote:
         "Working with Rivreach for our preschool franchise campaigns has been a very smooth experience. Earlier we used to get a lot of irrelevant inquiries, which wasted our sales team's time, so getting genuinely qualified franchise leads with the right investment capacity was our main priority. The team understood this from day one and structured the campaigns accordingly. Over the last few months, our lead quality and connect rates have improved noticeably. They are proactive with optimizations, transparent in reporting, and quick to jump on a call whenever we need changes. Definitely a solid team to work with for franchise growth.",
     },
     {
       name: "Siddhi",
       role: "Gogglescraft",
+      logo: "/assets/clients/gc-logo.webp",
       quote:
         "We brought Rivreach on board to handle our performance marketing and scale our online eyewear orders. What I appreciate most about them is that they don't just look at surface-level ad metrics, they actually pay attention to our margins, product-level performance, and overall ROAS. They tested different angles and creatives consistently until we found what actually converts for our frames and sunglasses. Communication is straightforward, no unnecessary jargon, and they take ownership when numbers fluctuate. Happy with the consistency we've built together so far.",
     },
     {
       name: "Hitesh",
       role: "Beshak",
+      logo: "/assets/clients/beshak-logo.webp",
       quote:
         "Insurance is a tough category for paid ads because trust and intent matter a lot more than just cheap leads. Rivreach did a good job understanding our advisory model and focusing on people who are genuinely looking for guidance on term and health insurance rather than just chasing volume. Their structured approach to testing audiences, ad messaging, and landing page tweaks helped us bring in better-quality consultation bookings. They're responsive, data-driven, and easy to coordinate with on a day-to-day basis. Would gladly recommend them to any brand looking for a reliable performance marketing partner.",
     },
@@ -149,13 +155,25 @@ export default function VideoTestimonials() {
                       </p>
                     </div>
 
-                    <div className="mx-6 mb-6 border-t border-[#EEE9F8] pt-5 md:mx-[1.5vw] md:mb-[1.5vw] md:pt-[1vw]">
-                      <h3 className="text-base font-bold text-[#480ED8] md:text-[1.05vw] md:leading-[1.3vw]">
-                        {item.name}
-                      </h3>
-                      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#FF5914] md:mt-[0.25vw] md:text-[0.72vw]">
-                        {item.role}
-                      </p>
+                    <div className="mx-6 mb-6 flex items-center justify-between gap-3 border-t border-[#EEE9F8] pt-5 md:mx-[1.5vw] md:mb-[1.5vw] md:pt-[1vw]">
+                      <div className="min-w-0">
+                        <h3 className="text-base font-bold text-[#480ED8] md:text-[1.05vw] md:leading-[1.3vw]">
+                          {item.name}
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#FF5914] md:mt-[0.25vw] md:text-[0.72vw]">
+                          {item.role}
+                        </p>
+                      </div>
+                      <div className="flex h-10 w-24 shrink-0 items-center justify-center rounded-xl border border-[#EEE9F8] bg-white px-2 py-1 md:h-[2.8vw] md:w-[7vw] md:rounded-[0.7vw] md:px-[0.5vw]">
+                        <Image
+                          src={item.logo}
+                          alt={`${item.role} logo`}
+                          width={144}
+                          height={48}
+                          unoptimized
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
                     </div>
                   </motion.div>
                 </SwiperSlide>
