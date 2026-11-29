@@ -8,7 +8,9 @@ import { trackEvent } from "../lib/analytics";
 import { WHATSAPP_URL } from "../lib/site";
 
 const GENERIC_ERROR = "We couldn't send your details. Please try again, or message us on WhatsApp.";
-const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
+const SCRIPT_URL =
+  process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL ||
+  "https://script.google.com/macros/s/AKfycbxgVJv7oHJAQT8otuDva3zp9rNASeG2KjDNR4L0vhfduUTbUS7w-y8IgM56nfYeoMpl/exec";
 
 // The live site is a static export, so there is no /api/contact there and the
 // browser posts straight to the Google Apps Script web app. text/plain keeps it
