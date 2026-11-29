@@ -401,19 +401,22 @@ html.lenis body {
   text-transform: uppercase;
 }
 
-.about-process-connector {
+.about-process-arrow {
   position: absolute;
-  top: 3.7vw;
-  left: 8%;
-  right: 8%;
-  height: 0.12vw;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 89, 20, 0.55) 0 0.55vw,
-    transparent 0.55vw 1.1vw
-  );
-  background-size: 1.1vw 0.12vw;
-  animation: process-dash 14s linear infinite;
+  top: 3.5vw;
+  right: -1.2vw;
+  z-index: 2;
+  display: none;
+  width: 1vw;
+  height: 1vw;
+  color: #ff5914;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 1024px) {
+  .about-process-arrow {
+    display: block;
+  }
 }
 
 .process-number {
@@ -497,18 +500,6 @@ html.lenis body {
   }
 }
 
-@keyframes process-dash {
-  to {
-    background-position: 8vw 0;
-  }
-}
-
-@media (max-width: 1023px) {
-  .about-process-connector {
-    display: none;
-  }
-}
-
 @media (max-width: 767px) {
   .growth-graphic {
     max-width: 28.75rem;
@@ -540,7 +531,7 @@ html.lenis body {
 
 @media (prefers-reduced-motion: reduce) {
   .growth-dash,
-  .about-process-connector {
+  .about-process-arrow {
     animation: none;
   }
 

@@ -1,6 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  FlaskConical,
+  MessageCircle,
+  MessageSquareText,
+  RefreshCw,
+  Rocket,
+  SearchCheck,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import GrowthLoop from "../components/GrowthLoop";
@@ -53,6 +65,7 @@ const processSteps = [
     number: "01",
     name: "Audit",
     timing: "Before spending",
+    icon: SearchCheck,
     description:
       "We study your audience, offer and numbers first, then pick the channels with the best return.",
   },
@@ -60,6 +73,7 @@ const processSteps = [
     number: "02",
     name: "Launch",
     timing: "Within 48 hours",
+    icon: Rocket,
     description:
       "Campaigns, creative and landing pages go live, and traffic starts reaching your site.",
   },
@@ -67,6 +81,7 @@ const processSteps = [
     number: "03",
     name: "Test",
     timing: "Weeks 1 to 4",
+    icon: FlaskConical,
     description:
       "We split-test creatives and audiences to find what actually converts.",
   },
@@ -74,10 +89,13 @@ const processSteps = [
     number: "04",
     name: "Scale",
     timing: "Ongoing",
+    icon: TrendingUp,
     description:
       "Budget moves behind the winners, and you get clear reports on what we do next.",
   },
 ];
+
+const promiseIcons = [ShieldCheck, Eye, MessageSquareText, Sparkles];
 
 function SectionHeading({ eyebrow, title, description }) {
   return (
@@ -182,20 +200,40 @@ export default function AboutPage() {
               }
             />
           </Reveal>
-          <div className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 md:gap-[2.5vw] lg:gap-[1.6vw]">
-            <div className="about-process-connector" aria-hidden="true" />
+          <div className="relative grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 md:gap-[2vw] lg:gap-[1.4vw]">
             {processSteps.map((step, index) => (
               <Reveal key={step.number} delay={index * 0.08} className="relative">
-                <article className="relative h-full rounded-2xl border border-[#E8EAF0] bg-white p-5 shadow-[0_8px_30px_rgba(11,27,61,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5914]/40 hover:shadow-[0_16px_40px_rgba(11,27,61,0.1)] md:min-h-[20vw] md:rounded-[1.2vw] md:p-[1.8vw]">
-                  <span className="process-number">{step.number}</span>
-                  <h3 className="mb-1 mt-4 text-xl font-semibold text-[#0B1B3D] md:mb-[0.4vw] md:mt-[1.1vw] md:text-[1.4vw]">{step.name}</h3>
-                  <p className="inline-flex rounded-full bg-[#FF5914]/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-[#FF5914] md:px-[0.7vw] md:py-[0.35vw] md:text-[0.78vw]">
+                <article className="group relative h-full rounded-2xl border border-[#E8EAF0] bg-white p-5 shadow-[0_10px_35px_rgba(11,27,61,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5914]/40 hover:shadow-[0_18px_42px_rgba(11,27,61,0.1)] md:min-h-[19vw] md:rounded-[1.2vw] md:p-[1.6vw]">
+                  <div className="relative z-10 mb-5 flex items-center justify-between md:mb-[1.6vw]">
+                    <span className="process-number">{step.number}</span>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#480ED8]/[0.07] text-[#480ED8] transition-colors group-hover:bg-[#FF5914]/10 group-hover:text-[#FF5914] md:h-[3.2vw] md:w-[3.2vw] md:rounded-[0.8vw]">
+                      <step.icon className="h-5 w-5 md:h-[1.35vw] md:w-[1.35vw]" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 md:mb-[0.35vw] md:text-[clamp(0.65rem,0.7vw,0.75rem)]">
+                    Phase {step.number}
+                  </p>
+                  <h3 className="mb-3 text-xl font-semibold text-[#0B1B3D] md:mb-[0.8vw] md:text-[clamp(1.15rem,1.4vw,1.5rem)]">{step.name}</h3>
+                  <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-[#FFF3ED] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#D94B0D] md:mb-[0.9vw] md:px-[0.8vw] md:py-[0.4vw] md:text-[clamp(0.65rem,0.7vw,0.8rem)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF5914]" aria-hidden="true" />
                     {step.timing}
                   </p>
-                  <p className="mt-3 text-sm leading-6 text-slate-600 md:mt-[0.9vw] md:text-[1vw] md:leading-[1.65]">{step.description}</p>
+                  <p className="text-sm leading-6 text-slate-600 md:text-[clamp(0.875rem,0.92vw,1rem)] md:leading-[1.7]">{step.description}</p>
+                  {index < processSteps.length - 1 && (
+                    <ArrowRight
+                      className="about-process-arrow"
+                      aria-hidden="true"
+                    />
+                  )}
                 </article>
               </Reveal>
             ))}
+          </div>
+          <div className="mx-auto mt-8 flex max-w-xl items-center justify-center gap-3 rounded-full border border-[#E8EAF0] bg-white px-5 py-3 text-center shadow-[0_6px_20px_rgba(11,27,61,0.035)] md:mt-[2vw] md:gap-[0.8vw] md:px-[1.4vw] md:py-[0.8vw]">
+            <RefreshCw className="h-4 w-4 shrink-0 text-[#FF5914] md:h-[1vw] md:w-[1vw]" aria-hidden="true" />
+            <p className="text-xs font-medium text-slate-600 md:text-[clamp(0.75rem,0.85vw,0.9rem)]">
+              Learn from every test. Take the next win back to the audit.
+            </p>
           </div>
         </div>
       </section>
@@ -240,7 +278,7 @@ export default function AboutPage() {
         </div>
       </section> */}
 
-      <section className="bg-[#F8FAFC] px-4 py-16 sm:px-6 md:px-[4vw] md:py-[6vw]">
+      <section className="relative overflow-hidden bg-[#F8FAFC] px-4 py-16 sm:px-6 md:px-[4vw] md:py-[6vw]">
         <div className="mx-auto max-w-7xl md:max-w-[88vw]">
           <Reveal>
             <SectionHeading
@@ -248,16 +286,14 @@ export default function AboutPage() {
               title="The principles behind every decision."
             />
           </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-[1.5vw]">
+          <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 md:gap-[1.2vw]">
             {promises.map(([title, description], index) => (
               <Reveal key={title} delay={index * 0.07}>
-                <article className="h-full border-t-[3px] border-[#FF5914] pt-4 md:border-t-[0.22vw] md:pt-[1.2vw]">
-                  <p className="mb-6 text-sm font-bold tracking-widest text-[#FF5914] md:mb-[1.6vw] md:text-[1vw]">
-                    0{index + 1}
-                  </p>
-                  <h3 className="mb-3 text-lg font-semibold text-[#0B1B3D] md:mb-[0.8vw] md:text-[1.35vw]">{title}</h3>
-                  <p className="text-sm leading-6 text-slate-600 md:text-[1vw] md:leading-[1.7]">{description}</p>
-                </article>
+                <PrincipleCard
+                  title={title}
+                  description={description}
+                  index={index}
+                />
               </Reveal>
             ))}
           </div>
@@ -367,5 +403,25 @@ export default function AboutPage() {
 
       <Footer />
     </main>
+  );
+}
+
+function PrincipleCard({ title, description, index }) {
+  const Icon = promiseIcons[index];
+
+  return (
+    <article className="group relative h-full overflow-hidden rounded-2xl border border-[#E6E9F0] bg-white p-5 shadow-[0_8px_28px_rgba(11,27,61,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5914]/35 hover:shadow-[0_16px_38px_rgba(11,27,61,0.08)] md:rounded-[1.1vw] md:p-[1.6vw]">
+      <div className="mb-5 flex items-center justify-between md:mb-[1.4vw]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF3ED] text-[#FF5914] transition-colors group-hover:bg-[#FF5914] group-hover:text-white md:h-[3.2vw] md:w-[3.2vw] md:rounded-[0.8vw]">
+          <Icon className="h-5 w-5 md:h-[1.35vw] md:w-[1.35vw]" aria-hidden="true" />
+        </span>
+        <span className="text-xs font-bold tracking-[0.16em] text-slate-300 md:text-[clamp(0.7rem,0.8vw,0.8rem)]">
+          0{index + 1} / 04
+        </span>
+      </div>
+      <h3 className="mb-2 text-lg font-semibold text-[#0B1B3D] md:mb-[0.55vw] md:text-[clamp(1.05rem,1.25vw,1.4rem)]">{title}</h3>
+      <p className="max-w-md text-sm leading-6 text-slate-600 md:text-[clamp(0.875rem,0.92vw,1rem)] md:leading-[1.7]">{description}</p>
+      <div className="mt-5 h-1 w-12 rounded-full bg-gradient-to-r from-[#FF5914] to-[#480ED8] md:mt-[1.4vw] md:w-[3vw]" aria-hidden="true" />
+    </article>
   );
 }
